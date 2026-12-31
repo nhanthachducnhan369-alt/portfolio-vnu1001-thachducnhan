@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="vi"><head>
+<meta charset="UTF-8">
+<title>Portfolio Kỹ thuật số - Thạch Đức Nhân</title>
+<style>
+    @page { size: 210mm 297mm; margin: 0; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    html { background-color: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+        html { background-color: #1f1f1f; }
+    }
+    body {
+        padding: 24px 0;
+        margin: 0 auto;
+        max-width: 1160px !important;
+        border: none !important;
+        background: transparent !important;
+        font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        color: #1e293b;
+        font-size: 11pt;
+        line-height: 1.5;
+    }
+    .page {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 auto 12px auto;
+        padding: 18mm 18mm 12mm 18mm;
+        background-color: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+    }
+    @media screen and (max-width: 600px) {
+        body {
+            padding: 16px 0;
+        }
+        .page {
+            width: 100%;
+            margin: 0 auto 8px auto;
+            border: none;
+            padding: 12px 20px;
+        }
+    }
+    .page-content {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow: hidden;
+    }
+    .page-content > * + * {
+        margin-top: 20px;
+    }
+    .page-content > :is(h1, h2, h3, h4) + * {
+        margin-top: 8px;
+    }
+    .page-footer {
+        flex-shrink: 0;
+        margin-top: auto;
+        padding-top: 4mm;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8.5pt;
+        color: #64748b;
+        border-top: 1px solid #e2e8f0;
+    }
+    @media print {
+        *, *::before, *::after {
+            box-shadow: none !important;
+            text-shadow: none !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        body { padding: 0; background: none; }
+        .page {
+            margin: 0;
+            border: none;
+            break-after: page;
+            page-break-after: always;
+        }
+        .page:last-child { break-after: auto; page-break-after: auto; }
+    }
+    [contenteditable]:focus { outline: none; }
+
+    /* Typography & Print Design */
+    .masthead {
+        border-bottom: 2px solid #0f766e;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+    }
+    .masthead-kicker {
+        font-size: 9.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #0f766e;
+        font-weight: 700;
+        margin: 0 0 4px 0;
+    }
+    h1 {
+        font-size: 20pt;
+        line-height: 1.25;
+        color: #0f172a;
+        margin: 0 0 6px 0;
+        font-weight: 700;
+    }
+    .masthead-meta {
+        font-size: 10pt;
+        color: #475569;
+        margin: 0;
+    }
+    h2 {
+        font-size: 14pt;
+        color: #0f766e;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 4px;
+        margin: 22px 0 8px 0;
+        font-weight: 700;
+    }
+    h3 {
+        font-size: 11.5pt;
+        color: #0f172a;
+        margin: 14px 0 6px 0;
+        font-weight: 700;
+    }
+    p {
+        margin: 0 0 10px 0;
+        text-align: justify;
+    }
+    ul, ol {
+        margin: 0 0 10px 0;
+        padding-left: 20px;
+    }
+    li {
+        margin-bottom: 4px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0;
+        font-size: 9.5pt;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+    th, td {
+        border: 1px solid #cbd5e1;
+        padding: 7px 9px;
+        text-align: left;
+        vertical-align: top;
+    }
+    thead th {
+        background-color: #f0fdfa;
+        color: #0f766e;
+        font-weight: 700;
+        border-bottom: 2px solid #0f766e;
+    }
+    tbody tr:nth-child(even) td {
+        background-color: #f8fafc;
+    }
+    .callout {
+        border-left: 4px solid #0f766e;
+        background-color: #f8fafc;
+        padding: 10px 14px;
+        margin: 12px 0;
+        font-size: 10pt;
+    }
+    .figure-block {
+        margin: 14px 0;
+        padding: 10px;
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+    }
+    .figure-block img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto;
+        border: 1px solid #cbd5e1;
+    }
+    .figure-block figcaption {
+        font-size: 9.5pt;
+        color: #475569;
+        margin-top: 8px;
+        text-align: center;
+    }
+    .ref-list {
+        font-size: 9.5pt;
+        line-height: 1.45;
+        padding-left: 18px;
+    }
+    .ref-list li {
+        margin-bottom: 5px;
+    }
+    .num {
+        text-align: center;
+        white-space: nowrap;
+    }
+    .code-inline {
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 9.5pt;
+        background-color: #f1f5f9;
+        padding: 1px 4px;
+        border: 1px solid #e2e8f0;
+    }
+    .label-lead {
+        font-weight: 700;
+        color: #0f766e;
+    }
+</style>
+<style data-bard-injected="true">
+@media screen {
+    html {
+        background-color: #ffffff;
+    }
+    body {
+        padding: 8px 0 24px 0;
+    }
+}
+@media screen and (prefers-color-scheme: dark) {
+    html {
+        background-color: #1f1f1f;
+    }
+}
+@media screen and (max-width: 600px) {
+    body {
+        padding: 4px 0 16px 0;
+        margin: 0 auto;
+    }
+}
+</style></head>
+<body>
+<div contenteditable="true">
+<section class="page">
+  <div class="page-content">
+
+    <header class="masthead">
+      <p class="masthead-kicker">Bài tập Dự án Cá nhân · Học phần Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</p>
+      <h1>Portfolio Kỹ thuật số (Digital Portfolio)</h1>
+      <p class="masthead-meta"><strong>Sinh viên thực hiện:</strong> Thạch Đức Nhân  |  <strong>Ngành học:</strong> Nhân học  |  <strong>Ngày hoàn thiện:</strong> 31/12/2026</p>
+    </header>
+
+    <h2>I. Trang Giới thiệu</h2>
+    <p>Tôi là <strong>Thạch Đức Nhân</strong>, sinh viên ngành Nhân học. Portfolio Kỹ thuật số này được xây dựng nhằm tổng hợp, hệ thống hóa toàn bộ kiến thức và kỹ năng thực hành đã tích lũy trong học phần <em>Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</em>. Thay vì chỉ lưu trữ các tệp bài tập rời rạc, hồ sơ này thể hiện trọn vẹn quy trình thực hiện, tư duy phản biện và khả năng ứng dụng công nghệ số có trách nhiệm vào học tập cũng như nghiên cứu khoa học xã hội.</p>
+
+    <ul>
+      <li><strong>Mục tiêu học tập:</strong> Nắm vững kỹ năng quản trị dữ liệu cá nhân, khai thác và thẩm định nguồn thông tin học thuật, thiết kế câu lệnh (prompt) hiệu quả và phối hợp trực tuyến trong dự án nhóm.</li>
+      <li><strong>Định hướng phát triển:</strong> Kết hợp nền tảng nghiên cứu Nhân học (nhân học sinh học, cổ nhân học, phân tích diễn ngôn) với công cụ AI tạo sinh một cách minh bạch, tôn trọng liêm chính học thuật.</li>
+      <li><strong>Mục tiêu của Portfolio:</strong> Lưu trữ tập trung 6 bài tập thành phần theo mạch logic từ cơ bản đến nâng cao, làm hồ sơ năng lực cá nhân dễ dàng truy cập, chia sẻ và phục vụ đánh giá cuối kỳ.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 12%;">Bài tập</th>
+          <th style="width: 28%;">Chủ đề theo đề cương</th>
+          <th style="width: 40%;">Sản phẩm / Minh chứng chính</th>
+          <th style="width: 20%;" class="num">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Bài 1</strong></td>
+          <td>Mục 1.4: Thao tác tệp &amp; thư mục</td>
+          <td>Chuỗi thao tác Windows File Explorer (<span class="code-inline">ThucHanh_ThachDucNhan</span>)</td>
+          <td class="num">Đã hoàn thành</td>
+        </tr>
+        <tr>
+          <td><strong>Bài 2</strong></td>
+          <td>Mục 2.4: Tìm kiếm &amp; đánh giá nguồn</td>
+          <td>Báo cáo 12 nguồn học thuật về tiến hóa loài người (bảng điểm 5 tiêu chí)</td>
+          <td class="num">Đã hoàn thành</td>
+        </tr>
+        <tr>
+          <td><strong>Bài 3</strong></td>
+          <td>Mục 3.4: Viết Prompt hiệu quả</td>
+          <td>Báo cáo thực nghiệm 3 tác vụ, 3 cấp độ &amp; công thức R–T–C–F–E–V</td>
+          <td class="num">Đã hoàn thành</td>
+        </tr>
+        <tr>
+          <td><strong>Bài 4</strong></td>
+          <td>Mục 4.4: Hợp tác trực tuyến nhóm</td>
+          <td>Minh chứng họp nhóm trực tuyến &amp; quy trình phối hợp 4 thành viên</td>
+          <td class="num">Đã hoàn thành</td>
+        </tr>
+        <tr>
+          <td><strong>Bài 5</strong></td>
+          <td>Mục 5.4: AI tạo sinh sáng tạo nội dung</td>
+          <td>Báo cáo thiết kế Infographic “Ranh giới giữa hỗ trợ và đạo văn”</td>
+          <td class="num">Đã hoàn thành</td>
+        </tr>
+        <tr>
+          <td><strong>Bài 6</strong></td>
+          <td>Mục 6.4: Sử dụng AI có trách nhiệm</td>
+          <td>Chính sách, nhật ký thực hành, 6 nguyên tắc cá nhân &amp; khung Infographic</td>
+          <td class="num">Đã hoàn thành</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>II. Trang Dự án — Tổng hợp 6 bài tập thành phần</h2>
+
+    <h3>Bài 1 (Mục 1.4): Thao tác cơ bản với tệp tin và thư mục</h3>
+    <p><span class="label-lead">Mục tiêu:</span> Thiết lập cấu trúc thư mục khoa học trên phân vùng dữ liệu riêng (<span class="code-inline">DATA (D:)</span>), tránh lưu nhầm vào ổ hệ thống (<span class="code-inline">C:</span>), đồng thời thành thạo các thao tác quản lý vòng đời tệp tin (tạo, đổi tên, sao chép, di chuyển, xóa tạm thời, xóa vĩnh viễn và khôi phục).</p>
+    <p><span class="label-lead">Tóm tắt quy trình thực hiện:</span> Mở File Explorer (<span class="code-inline">Windows + E</span>) → truy cập ổ <span class="code-inline">D:</span> → tạo thư mục gốc <span class="code-inline">ThucHanh_ThachDucNhan</span> → tạo tệp <span class="code-inline">GhiChu.txt</span> rồi đổi tên thành <span class="code-inline">GhiChuQuanTrong.txt</span> → tạo thư mục con <span class="code-inline">TaiLieu</span> → sao chép (<span class="code-inline">Ctrl + C / V</span>) tệp ghi chú vào <span class="code-inline">TaiLieu</span> → tạo tệp <span class="code-inline">DiChuyen.txt</span> và di chuyển (<span class="code-inline">Ctrl + X / V</span>) vào <span class="code-inline">TaiLieu</span> → thử nghiệm xóa thường (<span class="code-inline">Delete</span>) vào Recycle Bin, xóa vĩnh viễn (<span class="code-inline">Shift + Delete</span>) tệp <span class="code-inline">DiChuyen.txt</span> và khôi phục (<span class="code-inline">Restore</span>) tệp <span class="code-inline">GhiChuQuanTrong.txt</span>.</p>
+    <p><span class="label-lead">Quy tắc đặt tên tệp tối ưu áp dụng:</span> Không dấu tiếng Việt, dùng chữ hoa đầu từ (CamelCase) hoặc dấu gạch dưới để phân tách thông tin theo mẫu <span class="code-inline">[LoaiBai]_[TenSinhVien/ChuDe]</span> (ví dụ: <span class="code-inline">ThucHanh_ThachDucNhan</span>, <span class="code-inline">GhiChuQuanTrong.txt</span>), giúp dễ tìm kiếm và tránh lỗi đường dẫn khi chia sẻ trực tuyến.</p>
+    <p><span class="label-lead">Tệp minh chứng đính kèm:</span> <span class="code-inline">tmpp6hzmd_bai-1---nhap-mon-cong-nghe-so.pdf</span> (11 trang ảnh chụp màn hình chi tiết từng bước thực hành trên Windows File Explorer).</p>
+
+    <h3>Bài 2 (Mục 2.4): Tìm kiếm và đánh giá thông tin học thuật</h3>
+    <p><span class="label-lead">Mục tiêu:</span> Tìm kiếm và thẩm định độ tin cậy của 12 nguồn học thuật chuyên ngành Nhân học về chủ đề <em>“Lịch sử tiến hóa của loài người: nguồn gốc Homo sapiens, sự di cư và sự giao thoa với các nhóm người cổ đại”</em>.</p>
+    <p><span class="label-lead">Quy trình tìm kiếm:</span> Sử dụng Google Scholar và PubMed kết hợp các cụm từ khóa tiếng Anh (<em>“human evolution”</em>, <em>“origin of Homo sapiens”</em>, <em>“human migration”</em>, <em>“ancient DNA”</em>, <em>“Neanderthal admixture”</em>). Đối chiếu thông tin xuất bản, phương pháp và DOI để chọn lọc 9 bài báo bình duyệt, 1 sách chuyên khảo và 2 trang thông tin mở của Smithsonian Institution.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 7%;" class="num">STT</th>
+          <th style="width: 48%;">Tài liệu học thuật (trích dẫn Harvard)</th>
+          <th style="width: 7%;" class="num">TG</th>
+          <th style="width: 7%;" class="num">XB</th>
+          <th style="width: 7%;" class="num">PP</th>
+          <th style="width: 7%;" class="num">TD</th>
+          <th style="width: 7%;" class="num">CN</th>
+          <th style="width: 10%;" class="num">Tổng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Stringer (2016)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">2</td><td>Hublin et al. (2017)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">3</td><td>Richter et al. (2017)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">4</td><td>Nielsen et al. (2017)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">5</td><td>Green et al. (2010)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">6</td><td>Reich et al. (2010)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">7</td><td>Bergström et al. (2021)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num"><strong>10</strong></td></tr>
+        <tr><td class="num">8</td><td>Ávila-Arcos, Raghavan &amp; Schlebusch (2023)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num"><strong>10</strong></td></tr>
+        <tr><td class="num">9</td><td>Stringer (2002)</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>9</strong></td></tr>
+        <tr><td class="num">10</td><td>Pääbo (2014)</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">2</td><td class="num">1</td><td class="num"><strong>8</strong></td></tr>
+        <tr><td class="num">11</td><td>Smithsonian Institution – Human Evolution Evidence</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num"><strong>8</strong></td></tr>
+        <tr><td class="num">12</td><td>Smithsonian Institution – Human Fossils</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">2</td><td class="num"><strong>8</strong></td></tr>
+      </tbody>
+    </table>
+    <p><em>Chú thích thang điểm định tính (0–2 điểm/tiêu chí):</em> <strong>TG</strong> = Tác giả; <strong>XB</strong> = Cơ quan xuất bản; <strong>PP</strong> = Phương pháp; <strong>TD</strong> = Trích dẫn; <strong>CN</strong> = Cập nhật. Điểm 9–10 xếp mức tin cậy cao; 7–8 xếp mức khá cao. Bài học cốt lõi: năm xuất bản không phải yếu tố duy nhất, mà phải kết hợp bằng chứng hóa thạch, khảo cổ và di truyền học để đối chiếu chéo.</p>
+    <p><span class="label-lead">Giải thích cơ sở chấm điểm theo nhóm nguồn:</span> Các bài báo bình duyệt mới (2021–2023) đạt <strong>CN = 2</strong> nhờ cập nhật dữ liệu cổ nhân học và DNA cổ đại gần nhất; các bài báo nền tảng giai đoạn 2002–2017 đạt <strong>CN = 1</strong> vì xuất bản lâu hơn nhưng vẫn giữ giá trị đối chiếu. Sách chuyên khảo (Pääbo, 2014) đạt <strong>PP = 1</strong> do mang tính tự thuật khoa học, không trình bày đầy đủ số liệu thực nghiệm như bài báo gốc. Hai trang Smithsonian Institution đạt <strong>PP = 1, TD = 1</strong> vì là tài liệu giáo dục tổng hợp, không phải nghiên cứu thực nghiệm độc lập.</p>
+    <p><span class="label-lead">Tệp minh chứng đính kèm:</span> <span class="code-inline">tmptdyet9_bai-2-md-2.docx</span> (Báo cáo đầy đủ kèm phân tích chi tiết từng nhóm nguồn và danh mục 12 tài liệu tham khảo chuẩn Harvard có DOI/URL kiểm chứng).</p>
+
+    <h3>Bài 3 (Mục 3.4): Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+    <p><span class="label-lead">Mục tiêu:</span> Thực nghiệm so sánh chất lượng đầu ra giữa Prompt cơ bản, cải tiến và nâng cao trên 3 tác vụ học tập phổ biến của sinh viên Nhân học: (1) tóm tắt tài liệu về <em>Sinh thái văn hóa</em> của Julian Steward; (2) giải thích khái niệm <em>Thuyết tiến hóa đa tuyến</em>; và (3) tạo bộ 5 câu hỏi trắc nghiệm ôn tập phân tầng nhận thức.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 15%;">Cấp độ</th>
+          <th style="width: 28%;">Tác vụ 1: Tóm tắt tài liệu</th>
+          <th style="width: 28%;">Tác vụ 2: Giải thích khái niệm</th>
+          <th style="width: 29%;">Tác vụ 3: Tạo câu hỏi ôn tập</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cơ bản</strong></td>
+          <td>Câu lệnh ngắn, thiếu phạm vi và độ dài; dễ bỏ sót luận điểm chính.</td>
+          <td>Chỉ hỏi định nghĩa; giải thích dễ quá hàn lâm hoặc quá sơ lược.</td>
+          <td>Chỉ nêu chủ đề và số lượng; thiếu cấu trúc đáp án và giải thích.</td>
+        </tr>
+        <tr>
+          <td><strong>Cải tiến</strong></td>
+          <td>Xác định 3 nội dung chính, giới hạn ~200 từ và yêu cầu đúng thuật ngữ.</td>
+          <td>Xác định đối tượng sinh viên năm nhất, yêu cầu ví dụ thích nghi thực tế.</td>
+          <td>Quy định 4 lựa chọn, đáp án đúng, giải thích ngắn và phân tầng nhận thức.</td>
+        </tr>
+        <tr>
+          <td><strong>Nâng cao</strong></td>
+          <td>Gán vai trò trợ lý nghiên cứu, chia bước, bám sát tài liệu gốc, cấm suy diễn.</td>
+          <td>Kết hợp Role &amp; Few-Shot (mẫu thuyết tiến hóa đơn tuyến) để so sánh rõ nét.</td>
+          <td>Phân bổ 1 nhận biết, 1 thông hiểu, 2 vận dụng, 1 phân tích; giải thích cả phương án nhiễu.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><span class="label-lead">Khung bảng thực nghiệm kiểm chứng đầu ra (cần điền kết quả chạy thực tế):</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Prompt đầu vào</th>
+          <th style="width: 22%;">Kết quả AI</th>
+          <th style="width: 18%;">Lỗi phát hiện</th>
+          <th style="width: 18%;">Cách điều chỉnh</th>
+          <th style="width: 18%;">Đánh giá sau sửa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Tác vụ 1 — Cơ bản / Cải tiến / Nâng cao</td>
+          <td><em>[Dán tóm tắt output thực tế]</em></td>
+          <td><em>[Ví dụ: sót luận điểm, thêm ý ngoài bài]</em></td>
+          <td><em>[Thêm ràng buộc bám sát tài liệu]</em></td>
+          <td><em>[Chấm điểm 1–5]</em></td>
+        </tr>
+        <tr>
+          <td>Tác vụ 2 — Cơ bản / Cải tiến / Nâng cao</td>
+          <td><em>[Dán tóm tắt output thực tế]</em></td>
+          <td><em>[Ví dụ: ví dụ chưa sát lý thuyết]</em></td>
+          <td><em>[Bổ sung mẫu Few-Shot]</em></td>
+          <td><em>[Chấm điểm 1–5]</em></td>
+        </tr>
+        <tr>
+          <td>Tác vụ 3 — Cơ bản / Cải tiến / Nâng cao</td>
+          <td><em>[Dán tóm tắt output thực tế]</em></td>
+          <td><em>[Ví dụ: câu hỏi dễ, nhiễu yếu]</em></td>
+          <td><em>[Yêu cầu phân tầng nhận thức]</em></td>
+          <td><em>[Chấm điểm 1–5]</em></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Công thức thực hành đề xuất — R–T–C–F–E–V:</strong> <strong>R</strong> (Role – Vai trò AI) → <strong>T</strong> (Task – Nhiệm vụ cụ thể) → <strong>C</strong> (Context – Ngữ cảnh &amp; học liệu) → <strong>F</strong> (Format – Định dạng đầu ra) → <strong>E</strong> (Evaluation – Tiêu chí đánh giá) → <strong>V</strong> (Verification – Kiểm chứng độc lập với nguồn gốc).
+    </div>
+    <p><span class="label-lead">Tệp minh chứng đính kèm:</span> <span class="code-inline">tmp6tmvsk_bt2-nhap-mon-cns.docx</span> (Báo cáo khoa học đầy đủ về 3 tác vụ, bảng tiêu chí đánh giá 1–5 và 7 nguyên tắc viết prompt).</p>
+
+    <h3>Bài 4 (Mục 4.4): Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+    <p><span class="label-lead">Mục tiêu &amp; Đề tài:</span> Phối hợp trực tuyến cùng <strong>Nhóm 22</strong> (Mã lớp: <span class="code-inline">VNU1001 QHX5</span>) thực hiện dự án giữa kỳ chủ đề <em>“Ứng dụng AI và công nghệ số trong việc cá nhân hóa lộ trình và luyện kỹ năng giao tiếp Tiếng Anh cho người học tại Việt Nam”</em>.</p>
+    <p><span class="label-lead">Quy trình phối hợp 4 giai đoạn:</span> <strong>(1) Khởi động &amp; phân công</strong> qua nhóm chat Messenger (thống nhất chủ đề, bình chọn đầu việc); <strong>(2) Thu thập &amp; biên soạn tài liệu chung</strong> trên Google Docs (chia thẻ <em>Nội dung</em> và <em>Video cá nhân</em>); <strong>(3) Họp đánh giá tiến độ</strong> trực tuyến trên Google Meet (mã phòng <span class="code-inline">ubz-oozz-yez</span>, lúc 21:05, dùng hẹn giờ đếm ngược kiểm soát thời lượng); <strong>(4) Tổng hợp báo cáo &amp; dựng video</strong> hoàn thiện sản phẩm.</p>
+
+    <figure class="figure-block">
+      <img src="https://lh3.googleusercontent.com/gg/AATV_T4pfr10KdEX7i4En8JxjwQ60wVy4S12NJEUf-4zSe1nfCseYBKVVD3mn9YLgRscDabWoDWu_ubvCRg0kAdEcZz_HjngfLpXQxGhTH3prc-j8lU9LsAF1ZYh1ztGpQdO8oR5aqVlExd-BCrQiK4LSKyFtDlrSYCa-ktPnhBjCU_0mlwCA3zRwb5mR5nmdWD9FG9T0QaCKieJlej_MGnHAjmKXeFWTTzfCMjBm9Zj9wlA95ECu7G4nBWUXFDtJnf6IhNihdOOZw2mvdNh0nMuPuDh1uYUYisxPlY=s0" alt="Minh chứng họp nhóm trực tuyến trên Google Meet với 4 thành viên">
+      <figcaption>Hình 1. Minh chứng buổi họp nhóm trực tuyến (mã phòng ubz-oozz-yez, 21:05) phục vụ rà soát tiến độ và thống nhất nội dung dự án Nhóm 22.</figcaption>
+    </figure>
+
+    <p><span class="label-lead">Bảng phân công nhiệm vụ &amp; tiến độ Nhóm 22:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Thành viên (MSV)</th>
+          <th style="width: 44%;">Nhiệm vụ chính phụ trách</th>
+          <th style="width: 14%;" class="num">Vai trò</th>
+          <th style="width: 18%;" class="num">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Thạch Đức Nhân</strong><br>(25031134)</td>
+          <td>Giới thiệu tổng quan chủ đề, biên tập và dựng video (edit video) tổng hợp.</td>
+          <td class="num">Phụ trách video</td>
+          <td class="num"><strong>Hoàn thành</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nguyễn Tú Nhân</strong><br>(25030641)</td>
+          <td>Trình bày 2–3 ứng dụng nổi bật của AI/công nghệ số gắn với vấn đề thực tế tại Việt Nam.</td>
+          <td class="num">Nội dung</td>
+          <td class="num"><strong>Hoàn thành</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Phạm Hoàng Phương Ngọc</strong><br>(25033048)</td>
+          <td>Mô tả cách thức sử dụng và các prompt mẫu một cách đơn giản, dễ hiểu.</td>
+          <td class="num">Nội dung</td>
+          <td class="num"><strong>Hoàn thành</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nguyễn Thị Châu Ngọc</strong><br>(25032979)</td>
+          <td>Phân tích lợi ích và thách thức khi triển khai các ứng dụng (kèm tài liệu tham khảo).</td>
+          <td class="num">Nội dung</td>
+          <td class="num"><strong>Hoàn thành</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nguyễn Thị Minh Nguyệt</strong><br>(25031133)</td>
+          <td>Đưa ra kết luận, định hướng phát triển tương lai và tổng hợp viết báo cáo.</td>
+          <td class="num">Tổng hợp</td>
+          <td class="num"><strong>Hoàn thành</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><span class="label-lead">Kinh nghiệm rút ra:</span> Phân công rõ ràng theo năng lực giúp tránh chồng chéo; kết hợp đa kênh (Messenger, Google Docs, Google Meet) giúp xử lý nhanh phát sinh và giữ thông tin minh bạch.</p>
+    <p><span class="label-lead">Tệp minh chứng đính kèm:</span> <span class="code-inline">Bài tập nhóm giữa kì - nhóm 22.docx</span> (Báo cáo đầy đủ kèm ảnh chat Messenger, bình chọn phân việc, Google Docs chia thẻ) và ảnh chụp màn hình phiên họp Google Meet (Hình 1).</p>
+
+    <h3>Bài 5 (Mục 5.4): Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung số</h3>
+    <p><span class="label-lead">Mục tiêu &amp; Sản phẩm:</span> Thiết kế Infographic giáo dục <em>“Ranh giới giữa hỗ trợ và đạo văn khi sinh viên dùng AI”</em> nhằm giúp người học phân biệt rõ ranh giới sử dụng AI hợp lý và lạm dụng, kèm 5 nguyên tắc thực hành. Tỷ lệ đóng góp (<strong>ước lượng chủ quan theo khối lượng biên tập</strong>): khoảng <strong>60% đóng góp sáng tạo, kiểm chứng và thiết kế trực tiếp của cá nhân</strong> kết hợp <strong>40% gợi ý phác thảo ban đầu từ AI</strong>.</p>
+    <p><span class="label-lead">Lưu trữ phiên bản trung gian:</span> <span class="code-inline">v1_y_tuong_va_dan_y</span> → <span class="code-inline">v2_noi_dung_kiem_chung</span> → <span class="code-inline">v3_ban_ve_nhap_canva.png</span> → <span class="code-inline">v4_chinh_sua_bo_cuc_va_mau_sac.png</span> → <span class="code-inline">final_infographic_ai_co_trach_nhiem.png</span>.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Công cụ AI</th>
+          <th style="width: 39%;">Ưu điểm nổi bật</th>
+          <th style="width: 39%;">Hạn chế &amp; cách cá nhân can thiệp</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Google Gemini</strong><br>(Tạo văn bản/dàn ý)</td>
+          <td>Lên cấu trúc bài nhanh, gợi ý từ khóa và hỗ trợ diễn đạt tiếng Việt tự nhiên.</td>
+          <td>Dễ khái quát hoặc lặp ý; cá nhân lọc ý trùng, viết lại sát giọng sinh viên và thêm ví dụ thực tế.</td>
+        </tr>
+        <tr>
+          <td><strong>Midjourney</strong><br>(Tạo hình minh họa)</td>
+          <td>Thẩm mỹ cao, phong cách vector phẳng hiện đại, giàu cảm xúc thị giác.</td>
+          <td>Khó kiểm soát chữ trên ảnh và dễ dư chi tiết; phải tinh chỉnh prompt 2 lần và cắt ghép thủ công.</td>
+        </tr>
+        <tr>
+          <td><strong>Canva AI</strong><br>(Hỗ trợ bố cục)</td>
+          <td>Dẩy nhanh dựng khung thông tin, thử nghiệm nhanh nhiều phương án trình bày.</td>
+          <td>Dễ mang tính mẫu sẵn; cá nhân tự sắp xếp luồng đọc từ trên xuống, rút gọn chữ và đồng bộ bảng màu.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><span class="label-lead">Tệp minh chứng đính kèm:</span> <span class="code-inline">tmp3ky7ps_bai-tap-nhap-mon-cns-1.docx</span> (Báo cáo quy trình, bảng nhật ký prompt, so sánh 3 công cụ AI và phân tích đạo đức sáng tạo).</p>
+
+    <h3>Bài 6 (Mục 6.4): Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
+    <p><span class="label-lead">Mục tiêu:</span> Phân tích chính sách sử dụng AI trong đại học, ghi nhận nhật ký thực hành có trích dẫn minh bạch (chuẩn APA 7th), mổ xẻ 3 vấn đề đạo đức cốt lõi (ranh giới gian lận, sở hữu trí tuệ/bản quyền, suy giảm tư duy độc lập) và xây dựng <strong>6 nguyên tắc cá nhân</strong>:</p>
+    <ol>
+      <li><strong>Nguyên tắc “Người cầm lái”:</strong> AI chỉ gợi ý ý tưởng và khung cấu trúc; sinh viên quyết định luận điểm và trực tiếp viết nội dung.</li>
+      <li><strong>Nguyên tắc “Hoài nghi khoa học”:</strong> Luôn kiểm chứng chéo mọi số liệu, tên riêng và trích dẫn qua ít nhất 2 nguồn học thuật uy tín.</li>
+      <li><strong>Nguyên tắc “Minh bạch tuyệt đối”:</strong> Kê khai công cụ AI đã dùng, lưu lịch sử prompt và thực hiện trích dẫn đúng quy chuẩn.</li>
+      <li><strong>Nguyên tắc “Bảo vệ tư duy cốt lõi”:</strong> Tự đọc tài liệu gốc và phác thảo dàn ý sơ bộ trước khi mở công cụ AI.</li>
+      <li><strong>Nguyên tắc “Tôn trọng bản quyền &amp; dữ liệu”:</strong> Không đưa dữ liệu riêng tư, tài liệu nội bộ chưa công bố hoặc bài có bản quyền vào AI để viết lại nhằm lách đạo văn.</li>
+      <li><strong>Nguyên tắc “Tự chịu trách nhiệm”:</strong> Chịu trách nhiệm hoàn toàn về tính chính xác và liêm chính của sản phẩm cuối cùng.</li>
+    </ol>
+    <div class="callout">
+      <strong>Tuyên bố minh bạch (AI Disclosure):</strong> Trong quá trình thực hiện các bài tập, tác giả sử dụng công cụ AI để hỗ trợ lên ý tưởng dàn ý, tinh chỉnh cấu trúc diễn đạt và thử nghiệm phác thảo thị giác. Toàn bộ thông tin học thuật đều được đối chiếu độc lập qua nguồn gốc và biên soạn lại theo quan điểm cá nhân.
+    </div>
+
+    <p><span class="label-lead">Nhật ký thực hành áp dụng 6 nguyên tắc (mẫu tổng hợp từ Bài 6):</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Bước thực hiện</th>
+          <th style="width: 24%;">Prompt đã sử dụng</th>
+          <th style="width: 26%;">Đầu ra từ AI</th>
+          <th style="width: 32%;">Kiểm chứng &amp; chỉnh sửa của sinh viên</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. Lên dàn ý</td>
+          <td>“Hãy gợi ý 3 hướng tiếp cận về bản sắc văn hóa trong kỷ nguyên số...”</td>
+          <td>3 luận điểm còn rộng, một số thuật ngữ chưa sát chuyên ngành.</td>
+          <td>Chọn hướng 2, lược ý sáo rỗng, tra thêm giáo trình để thu hẹp phạm vi.</td>
+        </tr>
+        <tr>
+          <td>2. Kiểm chứng</td>
+          <td>“Tóm tắt đóng góp của 3 nhà vật lý nữ tiêu biểu...”</td>
+          <td>Đúng tên nhưng có nguy cơ gán nhầm công trình hoặc thiếu chi tiết.</td>
+          <td>Đối chiếu chéo qua NobelPrize.org và Google Scholar, viết lại câu chữ.</td>
+        </tr>
+        <tr>
+          <td>3. Hoàn thiện</td>
+          <td>Ghi nhận công cụ: Google Gemini.</td>
+          <td>Bản nháp hỗ trợ cấu trúc đoạn văn.</td>
+          <td>Viết lại toàn bộ nội dung chính, giữ khung ý tưởng và trích dẫn APA 7th.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><span class="label-lead">Tệp minh chứng đính kèm:</span> <span class="code-inline">tmphap6p5_bai-tap-nhap-mon-cns.docx</span> (Bố cục báo cáo chuẩn Mức 4, bảng nhật ký thực hành 4 cột, trích dẫn APA 7th và khung thiết kế Infographic).</p>
+
+    <h2>III. Phụ lục mở rộng: Phân tích diễn ngôn &amp; tình cảm tin tức bằng AI</h2>
+    <p><em>(Trích từ báo cáo bổ sung <span class="code-inline">B1 md7 Nhập môn CNS.docx</span> — Minh chứng vận dụng AI vào phân tích định tính báo chí).</em> Đối chiếu hai bài báo cùng đưa tin một sự kiện quốc tế cuối tháng 12/2026: <em>Tiền Phong</em> (28/12/2026, theo CNN: <em>“Tổng thống Trump giải thích lý do Mỹ tấn công Cuba”</em>) và <em>Nhà báo &amp; Công luận</em> (28/12/2026, theo Reuters, CNA: <em>“Tổng thống Trump xác nhận Mỹ tấn công Cuba”</em>). Cách lựa chọn nguồn dẫn và độ dài bản tin làm thay đổi đáng kể khung nhận thức (framing):</p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 18%;">Tiêu chí</th>
+          <th style="width: 28%;">Bài 1 — Tiền Phong</th>
+          <th style="width: 26%;">Bài 2 — Công Luận</th>
+          <th style="width: 28%;">Nguyên nhân khác biệt</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Sắc thái</strong></td>
+          <td>Trung tính nghiêng thận trọng / căng thẳng</td>
+          <td>Trung tính – thông báo ngắn</td>
+          <td>Bản tin xác nhận sớm so với bài giải thích &amp; phản ứng đa chiều</td>
+        </tr>
+        <tr>
+          <td><strong>Khung nhận thức</strong></td>
+          <td>Xung đột đa chiều &amp; rủi ro chính trị</td>
+          <td>Sự kiện quân sự &amp; kết quả tuyên bố</td>
+          <td>Mức độ đa thanh nguồn trích dẫn trong một văn bản đơn lẻ</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><span class="label-lead">Kiểm chứng giới hạn AI:</span> Khi gán nhãn sắc thái tổng thể, mô hình dễ bị kéo theo độ đậm của từ ngữ trích dẫn trực tiếp và bỏ qua sắc thái ngoại giao trong báo chí tiếng Việt; do đó cần đối chiếu chéo ít nhất hai bài báo ở hai thời điểm khác nhau.</p>
+
+    <h2>IV. Trang Tổng kết</h2>
+    <p>Quá trình xây dựng Portfolio Kỹ thuật số từ 6 bài tập rời rạc đã giúp tôi nhìn rõ bức tranh tổng thể về năng lực số hiện đại: mọi kỹ năng đều liên kết chặt chẽ với nhau. Từ việc đặt tên tệp gọn gàng trên máy tính (Bài 1), biết tìm nguồn học thuật đáng tin cậy (Bài 2), giao tiếp chính xác với AI (Bài 3), làm việc nhóm qua nền tảng trực tuyến (Bài 4), cho tới sáng tạo nội dung số (Bài 5) và giữ vững liêm chính học thuật (Bài 6).</p>
+    <ul>
+      <li><strong>Kiến thức &amp; kỹ năng tâm đắc nhất:</strong> Khả năng kết hợp công thức prompt <span class="code-inline">R–T–C–F–E–V</span> với thói quen kiểm chứng nguồn gốc độc lập, giúp biến AI thành trợ lý phản biện thay vì công cụ sao chép.</li>
+      <li><strong>Thách thức lớn nhất:</strong> Đồng bộ hóa các sản phẩm ở nhiều định dạng khác nhau (ảnh chụp màn hình, báo cáo Word, bảng điểm, minh chứng họp nhóm) thành một hồ sơ thống nhất, mạch lạc và dễ đọc.</li>
+      <li><strong>Hướng hoàn thiện tiếp theo:</strong> Đính kèm trực tiếp tệp ảnh sản phẩm cuối <span class="code-inline">final_infographic_ai_co_trach_nhiem.png</span> ở Bài 5 và liên kết bảng quản lý tiến độ nhóm ở Bài 4 khi xuất bản lên nền tảng web (Notion/Google Sites).</li>
+    </ul>
+
+    <h2>V. Bảng tự đánh giá theo tiêu chí Rubric (Đối chiếu minh chứng thực tế)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Tiêu chí đánh giá</th>
+          <th style="width: 14%;" class="num">Trọng số</th>
+          <th style="width: 44%;">Minh chứng đáp ứng &amp; điểm cần lưu ý</th>
+          <th style="width: 18%;" class="num">Mức tự đánh giá</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Cấu trúc &amp; Điều hướng</strong></td>
+          <td class="num">15%</td>
+          <td>Đủ 3 phần (Giới thiệu, Dự án, Tổng kết), phân mục rõ ràng. Cần kiểm tra lại điều hướng và liên kết tệp khi xuất bản web.</td>
+          <td class="num">Khá tốt</td>
+        </tr>
+        <tr>
+          <td><strong>2. Đầy đủ 6 bài &amp; Minh chứng</strong></td>
+          <td class="num">30%</td>
+          <td>Đủ 6/6 bài thành phần; đã có ảnh họp nhóm (Bài 4), cần đính kèm thêm tệp gốc mở trực tiếp (PDF Bài 1, ảnh final Bài 5, bảng phân công Bài 4).</td>
+          <td class="num">Cần bổ sung</td>
+        </tr>
+        <tr>
+          <td><strong>3. Tư duy phản biện &amp; AI</strong></td>
+          <td class="num">25%</td>
+          <td>Có công thức R–T–C–F–E–V, phân tích giới hạn AI và giải thích điểm Bài 2. Cần điền output thực tế vào bảng 9 prompt (Bài 3).</td>
+          <td class="num">Khá tốt</td>
+        </tr>
+        <tr>
+          <td><strong>4. Liêm chính &amp; An toàn số</strong></td>
+          <td class="num">15%</td>
+          <td>Có trích dẫn Harvard, APA 7th, tuyên bố minh bạch (AI Disclosure), 6 nguyên tắc và nhật ký thực hành AI.</td>
+          <td class="num">Tốt</td>
+        </tr>
+        <tr>
+          <td><strong>5. Trình bày &amp; Nhất quán</strong></td>
+          <td class="num">15%</td>
+          <td>Hệ thống phân cấp tiêu đề, bảng biểu, phông chữ và quy tắc đặt tên tệp đồng nhất toàn tài liệu.</td>
+          <td class="num">Tốt</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Tài liệu tham khảo tiêu biểu</h2>
+    <ol class="ref-list">
+      <li>Ávila-Arcos, M.C., Raghavan, M. &amp; Schlebusch, C. (2023) ‘Going local with ancient DNA: A review of human histories from regional perspectives’, <em>Science</em>, 382(6666), pp. 53–58.</li>
+      <li>Bergström, A. et al. (2021) ‘Origins of modern human ancestry’, <em>Nature</em>, 590, pp. 229–237.</li>
+      <li>Hublin, J.-J. et al. (2017) ‘New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens’, <em>Nature</em>, 546, pp. 289–292.</li>
+      <li>Stringer, C. (2016) ‘The origin and evolution of Homo sapiens’, <em>Philosophical Transactions of the Royal Society B</em>, 371(1698), 20150237.</li>
+      <li>UNESCO (2023) <em>Guidance for generative AI in education and research</em>. UNESCO.</li>
+    </ol>
+
+  </div>
+  <footer class="page-footer">
+    <span>Portfolio Kỹ thuật số — Thạch Đức Nhân</span>
+    <span>Page 1 of 1</span>
+  </footer>
+</section>
+</div>
+
+<script data-bard-injected="true" data-bard-page-paginator="true">'use strict';(function(){function E(a){return a.classList&&a.classList.contains("page")&&!(a.parentElement&&a.parentElement.closest(".page"))}function u(){return Array.from(r.querySelectorAll(".page")).filter(E)}function v(a){return a.querySelector(":scope > .page-content")}function t(a){return a.scrollHeight-a.clientHeight<=1}function F(a){return a&&a.children.length&&a.clientHeight?(a.lastElementChild.getBoundingClientRect().bottom-a.getBoundingClientRect().top)/a.clientHeight:0}function Q(a,b){var c=
+[[1E3,"m"],[900,"cm"],[500,"d"],[400,"cd"],[100,"c"],[90,"xc"],[50,"l"],[40,"xl"],[10,"x"],[9,"ix"],[5,"v"],[4,"iv"],[1,"i"]],d="";for(let [e,f]of c)for(;a>=e;)d+=f,a-=e;return b?d.toUpperCase():d}function R(a){var b=[];a=[...a];var c=0,d=0,e=[];for(var f of a)e.push(d),d+=f.length;for(e.push(d);c<a.length;)if(f=x.get(a[c])){d=c;for(var g=0;d<a.length&&x.get(a[d])&&x.get(a[d]).nu===f.nu;)g=g*10+x.get(a[d]).v,d++;b.push({start:e[c],end:e[d],value:g,kind:"dec",nu:f.nu});c=d}else if(!/[ivxlcdm]/i.test(a[c])||
+c!==0&&/\p{L}/u.test(a[c-1]))c++;else{for(g=c;g<a.length&&/[ivxlcdm]/i.test(a[g]);)g++;let h=a.slice(c,g).join("");if((g===a.length||!/\p{L}/u.test(a[g]))&&S.test(h)&&h.length>0){f=b;d=f.push;c=e[c];var k=e[g];let m={i:1,v:5,x:10,l:50,c:100,d:500,m:1E3},l=0,n=h.toLowerCase();for(let q=0;q<n.length;q++){let p=m[n[q]];l+=p<(m[n[q+1]]||0)?-p:p}d.call(f,{start:c,end:k,value:l,kind:"roman",upper:h===h.toUpperCase()})}c=g}return b}function z(a){return a.querySelector(":scope > .page-footer, :scope > footer")}
+function G(a){a=r.createTreeWalker(a,NodeFilter.SHOW_TEXT);for(var b=[],c="",d;d=a.nextNode();){let e=d.nodeValue,f=0;for(let g of R(e))c+=e.slice(f,g.start)+"#",f=g.end,b.push(Object.assign(g,{node:d}));c+=e.slice(f)}return{toks:b,skeleton:c.replace(/\s+/g," ").trim()}}function A(a,b,c){return b==="right"?a.length-1-c:c}function H(a,b){if(!b||b.node!==a.node)return null;var c=a.node.nodeValue;return a.start<b.start?c.slice(a.end,b.start):c.slice(b.end,a.start)}function I(a){return a!==null&&a.length<=
+12&&!/[\u2014\u2013\u2022|]|page|p\u00e1g|seite|sec|part/i.test(a)}function T(a){var b=[];a.forEach((f,g)=>{(f=z(f))&&b.push(Object.assign({pos:g},G(f)))});if(!b.length||b.some(f=>f.toks.length===0))return null;var c=Math.min(...b.map(f=>f.toks.length)),d=b.length===1?[1]:[1,-1];for(let f of["right","left"])for(let g=0;g<c;g++){let k=b.map(l=>l.toks[A(l.toks,f,g)]);if(!k.every(l=>l.kind===k[0].kind&&l.nu===k[0].nu))continue;let h=k.map((l,n)=>l.value-(b[n].pos+1));if(!h.every(l=>l===h[0]))continue;
+let m=h[0];if(b.length===1&&m!==0)continue;if(b.length===1){var e=A(b[0].toks,f,g);let l=b[0].toks[e-1],n=b[0].toks[e+1];if(l&&l.value===1&&(!n||n.value!==1)&&I(H(l,b[0].toks[e])))continue}c=0;e=null;for(let l of d){if(!b.every(q=>{var p=A(q.toks,f,g)+l;return(q=q.toks[p])&&q.value===a.length+m}))continue;let n=b.map(q=>{var p=A(q.toks,f,g);return H(q.toks[p],q.toks[p+l])});if(n.every(q=>q!==null&&q===n[0])&&I(n[0])){c=l;e=n[0];break}}return{align:f,r:g,totalRel:c,k:m,sep:e,kind:k[0].kind,nu:k[0].nu||
+null}}return null}function U(a){var b=u(),c=b.length+a.k,d=0;b.forEach((e,f)=>{e=z(e);if(!e)return;({toks:e}=G(e));var g=A(e,a.align,a.r);if(e[g]){f=[[e[g],f+1+a.k]];a.totalRel&&e[g+a.totalRel]&&f.push([e[g+a.totalRel],c]);f.sort((k,h)=>h[0].start-k[0].start);for(let [k,h]of f)f=k.node.nodeValue,e=f.slice(0,k.start),g=k.kind==="roman"?Q(h,k.upper):(new Intl.NumberFormat("en-u-nu-"+k.nu,{useGrouping:!1})).format(h),e=e+g+f.slice(k.end),e!==f&&(k.node.nodeValue=e,d++)}});return d}function V(a){return a.tHead?
+a.tHead:(a=(a=a.tBodies[0])&&a.rows[0])&&Array.from(a.cells).every(b=>b.tagName==="TH")?a:null}function W(a){for(var b=0;b<8&&a;b++){if(a.tagName==="TABLE")return(b=a.tBodies[0])&&b.rows.length>1?{kind:"table",table:a,body:b}:null;if(a.children.length>1){b=a.firstElementChild.getBoundingClientRect();if(a.lastElementChild.getBoundingClientRect().top>=b.bottom-4)return{kind:"container",el:a};if(Array.from(a.children).some(c=>{if(c.children.length<=1)return!1;var d=c.firstElementChild.getBoundingClientRect();
+return c.lastElementChild.getBoundingClientRect().top>=d.bottom-4}))return{kind:"multicol",el:a};break}a=a.firstElementChild}return null}function B(a,b,c){for(var d=[];b&&b!==a;b=b.parentElement)d.unshift(b);if(!d.length)return{top:c,inner:c};b=a=null;for(let e of d)d=e.cloneNode(!1),d.removeAttribute("id"),a?b.appendChild(d):(a=d,c.insertBefore(d,c.firstChild)),b=d;return{top:a,inner:b}}function w(a){return a?X.test(a.tagName)?!0:a.children.length<=3&&a.querySelector("h1, h2, h3, h4, h5, h6")?a.getBoundingClientRect().height<=
+64:!1:!1}function Y(a,b,c,d){var e=0;for(let g=0;g<2E3&&!t(c)&&a.children.length>0;g++){let k=a.lastElementChild,h=a.children.length===1;var f;(f=h)||(f=c,f=(k.getBoundingClientRect().top-f.getBoundingClientRect().top)/f.clientHeight<.85);if(f){f=J(a,k,b,c);if(f.m){e+=f.m;if(d&&f.kind)for(let m of f.kind.split("+"))d.add(m);continue}if(h)break}b.insertBefore(k,b.firstChild);e++;for(d&&d.add("nested");a.children.length>1&&w(a.lastElementChild);)b.insertBefore(a.lastElementChild,b.firstChild),e++}return e}
+function J(a,b,c,d){d=d||a;var e=W(b);if(!e)return{m:0};if(e.kind==="table"){var f=V(e.table),g=f&&f.parentElement===e.body?2:1;let {top:n,inner:q}=B(a,e.table.parentElement,c);var k=e.table.cloneNode(!1);k.removeAttribute("id");e.table.tHead&&k.appendChild(e.table.tHead.cloneNode(!0));b=e.body.cloneNode(!1);var h=null;f&&f.parentElement===e.body&&(h=f.cloneNode(!0),b.appendChild(h));k.appendChild(b);for(f=0;!t(d)&&e.body.rows.length>g;)b.insertBefore(e.body.rows[e.body.rows.length-1],h?h.nextSibling:
+b.firstChild),f++;if(f&&(t(d)||a.children.length===1))return q.insertBefore(k,q.firstChild),{m:f,kind:"table-rows"};if(f)for(d=h?1:0;b.rows.length>d;)e.body.appendChild(b.rows[d]);n!==c&&n.remove();return{m:0}}if(e.kind==="multicol"){b=Array.from(e.el.children);let {top:n,inner:q}=B(a,e.el,c);e=b.map(p=>{p=p.cloneNode(!1);p.removeAttribute("id");q.appendChild(p);return p});g=0;a=a.children.length===1||Array.from(a.children).slice(0,-1).every(w);for(k=0;k<2E3&&!t(d);k++){h=-1;f=-Infinity;for(let p=
+0;p<b.length;p++){if(b[p].children.length<=(a?1:0))continue;let K=b[p].lastElementChild.getBoundingClientRect().bottom;K>f&&(f=K,h=p)}if(h<0)break;f=b[h];h=e[h];h.insertBefore(f.lastElementChild,h.firstChild);for(g++;f.children.length>0&&w(f.lastElementChild);)h.insertBefore(f.lastElementChild,h.firstChild),g++}k=b.some(p=>p.children.length>0);if(g&&k&&(t(d)||a))return{m:g,kind:"multicol"};if(g)for(d=0;d<b.length;d++)for(;e[d].firstElementChild;)b[d].appendChild(e[d].firstElementChild);n!==c&&n.remove();
+return{m:0}}var {top:m,inner:l}=B(a,e.el,c);g=new Set;b=Y(e.el,l,d,g);a=a.children.length===1||Array.from(a.children).slice(0,-1).every(w);if(b&&(t(d)||a))return e.el.tagName==="OL"&&(c=parseInt(e.el.getAttribute("start")||"1",10),l.setAttribute("start",String(c+e.el.children.length))),c=g.size?Array.from(g).join("+"):"nested",{m:b,kind:c};if(b)for(;l.firstElementChild;)e.el.appendChild(l.firstElementChild);m!==c&&m.remove();return{m:0}}function Z(a){var b=v(a),c=a.cloneNode(!1);c.removeAttribute("id");
+c.setAttribute("data-paginated","true");var d=b.cloneNode(!1);d.removeAttribute("id");c.appendChild(d);var e=z(a);e&&c.appendChild(e.cloneNode(!0));a.parentNode.insertBefore(c,a.nextSibling);a=0;e=new Set;for(let f=0;f<2E3&&!t(b)&&b.lastElementChild;f++){let g=b.lastElementChild,k=b.children.length===1||Array.from(b.children).slice(0,-1).every(w);if(k||(g.getBoundingClientRect().top-b.getBoundingClientRect().top)/b.clientHeight<.85){let h=J(b,g,d,b);if(h.m){a+=h.m;for(let m of h.kind.split("+"))e.add(m);
+continue}if(k)break}d.insertBefore(g,d.firstChild);a++;for(e.add("blocks");b.children.length>1&&w(b.lastElementChild);)d.insertBefore(b.lastElementChild,d.firstChild),a++}return a===0||d.childNodes.length===0?(c.remove(),{split:!1,kind:"unsplittable"}):{split:!0,kind:Array.from(e).join("+"),stillOverflowsPx:b.scrollHeight-b.clientHeight}}function L(a,b){var c=v(a);if(!c)return 0;for(var d=0;F(c)<.6;){let f=u()[b+1];var e=a;if(!(e&&f&&e.parentNode===f.parentNode&&e.getAttribute("class")===f.getAttribute("class")&&
+!!z(e)===!!z(f)&&v(e)&&v(f)))break;for(e=v(f);e.firstChild;)c.appendChild(e.firstChild);f.remove();d++}return d}function C(a){var b=v(a);if(!b||b.scrollHeight-b.clientHeight>165)return!1;var c=r.defaultView||window,d=c.getComputedStyle(a),e=a.style.paddingTop,f=a.style.paddingBottom,g=b.style.lineHeight,k=Array.from(b.children).slice(1),h=k.map(l=>l.style.marginTop);parseFloat(d.paddingTop)>46&&(a.style.paddingTop="12mm");parseFloat(d.paddingBottom)>31&&(a.style.paddingBottom="8mm");k.forEach(l=>
+{!w(l.previousElementSibling)&&parseFloat(c.getComputedStyle(l).marginTop)>10&&(l.style.marginTop="10px")});if(t(b))return!0;d=Array.from(b.querySelectorAll("th, td"));var m=d.map(l=>[l.style.paddingTop,l.style.paddingBottom]);b.style.lineHeight="1.32";d.forEach(l=>{var n=c.getComputedStyle(l);parseFloat(n.paddingTop)>4&&(l.style.paddingTop="4px");parseFloat(n.paddingBottom)>4&&(l.style.paddingBottom="4px")});if(t(b))return!0;b.style.lineHeight=g;d.forEach((l,n)=>{l.style.paddingTop=m[n][0];l.style.paddingBottom=
+m[n][1]});a.style.paddingTop=e;a.style.paddingBottom=f;k.forEach((l,n)=>{l.style.marginTop=h[n]});return!1}async function D(){r.fonts&&r.fonts.ready&&await r.fonts.ready;await Promise.all(Array.from(r.images).map(a=>a.complete?null:new Promise(b=>{a.onload=a.onerror=b})))}function aa(){var a=0;for(let b of Array.from(r.querySelectorAll(".page-content"))){let c=b.clientWidth;if(c)for(let d of Array.from(b.querySelectorAll("table"))){let e=!1,f=()=>d.getBoundingClientRect().width>c+1||d.scrollWidth>
+c+1,g=()=>{var k=Array.from(d.querySelectorAll("th"));return k.length<3||!k.some(h=>(r.defaultView||window).getComputedStyle(h).whiteSpace==="nowrap")?!1:Array.from(d.rows[0]?d.rows[0].cells:[]).some(h=>h.getBoundingClientRect().width<130&&h.innerText.trim().length>20)};if(f()||g())d.querySelectorAll("th").forEach(k=>{k.style.whiteSpace="normal"}),e=!0;f()&&(d.querySelectorAll("td").forEach(k=>{(r.defaultView||window).getComputedStyle(k).whiteSpace==="nowrap"&&k.innerText.trim().length>12&&(k.style.whiteSpace=
+"normal")}),e=!0);f()&&(d.style.width="100%",d.style.tableLayout="fixed",d.querySelectorAll("th, td").forEach(k=>{k.style.overflowWrap="break-word";k.style.wordBreak="break-word"}),e=!0);e&&a++}}return a}async function M(a){r=a||document;await D();a=aa();var b=u();a={pagesBefore:b.length,splits:[],merged:0,tablesFitted:a,unsplittable:0,scheme:null,footersRewritten:0};if(!b.length)return a;b=T(b);a.scheme=b;var c=0;for(let f=0;f<u().length&&c<60;f++){let g=u()[f],k=v(g);if(!k)continue;t(k)&&F(k)<.6&&
+(a.merged+=L(g,f));if(t(k))continue;if(f===u().length-1&&C(g)){a.squeezed=(a.squeezed||0)+1;continue}var d=Z(g);if(d.split){c++;a.splits.push({page:f+1,kind:d.kind});if(d=u()[f+1])a.merged+=L(d,f+1);!t(k)&&C(g)&&(a.squeezed=(a.squeezed||0)+1)}else C(g)?a.squeezed=(a.squeezed||0)+1:a.unsplittable++}var e=u();e.forEach((f,g)=>{g===e.length-1?(f.style.breakAfter="auto",f.style.pageBreakAfter="auto"):(f.style.removeProperty("break-after"),f.style.removeProperty("page-break-after"))});a.pagesAfter=e.length;
+(c||a.merged)&&b&&(a.footersRewritten=U(b));return a}function N(a){for(let b of Array.from(a||[])){if(b.type===CSSRule.MEDIA_RULE){a=b.media.mediaText;let c=a.split(",").map(d=>{d=d.trim();return/^(only\s+)?print\b/i.test(d)?d.replace(/^(only\s+)?print/i,"all"):/^(only\s+)?screen\b/i.test(d)||/^not\s+print\b/i.test(d)?"not all":d}).join(", ");c!==a&&(b.media.mediaText=c)}b.cssRules&&N(b.cssRules)}}function ba(a){for(let b of Array.from(a.styleSheets)){let c;try{c=b.cssRules}catch(d){continue}N(c)}}
+async function ca(a=300,b=2E3){r=document;await D();await new Promise(c=>{function d(){clearTimeout(e);clearTimeout(f);g.disconnect();c()}var e=setTimeout(d,a),f=setTimeout(d,b),g=new MutationObserver(()=>{clearTimeout(e);e=setTimeout(d,a)});g.observe(document.documentElement,{subtree:!0,attributes:!0,attributeFilter:["src","style"]})});await D()}function da(a){r=document;var b=u();if(!b.length)return!1;var c=b[0].parentNode;if(!b.every(f=>f.parentNode===c))return!1;a=Array.from(a.querySelectorAll(".page")).filter(E);
+if(!a.length)return!1;var d=b[b.length-1].nextSibling,e=document.createDocumentFragment();for(let f of a)e.appendChild(document.importNode(f,!0));b.forEach(f=>f.remove());c.insertBefore(e,d);return!0}function ea(a){var b=a.querySelector('style[data-bard-print-reset="true"]');b||(b=a.createElement("style"),b.setAttribute("data-bard-injected","true"),b.setAttribute("data-bard-print-reset","true"),b.textContent=":where(table) { font-size: inherit; line-height: inherit; font-weight: inherit; font-style: inherit; font-variant: inherit; } :where(.page) { width: 210mm; height: 297mm; } @media print { html, body { padding: 0 !important; margin: 0 !important; border: none !important; background: none !important; } .page { margin: 0 !important; border: none !important; break-after: page; page-break-after: always; } .page:last-of-type { break-after: auto !important; page-break-after: auto !important; } }",
+(a.head||a.documentElement).appendChild(b))}function O(a){var b=Array.from(a.querySelectorAll("style")).map(e=>e.textContent||"").join("\n").match(/@page\s*\{[^}]*\bsize\s*:\s*([^;!}]+)/i);if(b){var c=b[1].trim().replace(/\s+/g," "),d=b="";/^(?:a4\s+)?landscape$/i.test(c)?(b="297mm",d="210mm"):/^(?:a4\s+)?portrait$/i.test(c)||/^a4$/i.test(c)?(b="210mm",d="297mm"):/^letter\s+landscape$/i.test(c)?(b="11in",d="8.5in"):/^letter(?:\s+portrait)?$/i.test(c)?(b="8.5in",d="11in"):(c=c.split(" "),c.length===
+2&&/^[\d.]+(mm|cm|in|pt|px)$/i.test(c[0])&&/^[\d.]+(mm|cm|in|pt|px)$/i.test(c[1])&&(b=c[0],d=c[1]));b&&d&&(c=a.querySelector('style[data-bard-page-size-sync="true"]'),c||(c=a.createElement("style"),c.setAttribute("data-bard-injected","true"),c.setAttribute("data-bard-page-size-sync","true"),(a.head||a.documentElement).appendChild(c)),c.textContent=`.page { width: ${b} !important; height: ${d} !important; }`)}}async function fa(){ea(document);O(document);var a=document.createElement("iframe");a.setAttribute("aria-hidden",
+"true");a.setAttribute("tabindex","-1");a.style.cssText="position:fixed;left:-10000px;top:0;width:794px;height:1123px;border:0;visibility:hidden;pointer-events:none;";document.body.appendChild(a);try{let b=null;try{b=a.contentDocument}catch(h){b=null}if(!b){let h=performance.now(),m=await M(document);m.ms=Math.round(performance.now()-h);m.measuredInFrame=!1;m.applied=!!(m.splits.length||m.merged||m.squeezed||m.tablesFitted);return m}let c=document.documentElement.cloneNode(!0);c.querySelectorAll("script").forEach(h=>
+h.remove());c.removeAttribute("data-bard-pagination-done");b.replaceChild(b.adoptNode(c),b.documentElement);let d=Array.from(b.querySelectorAll('link[rel="stylesheet"]'));await Promise.all(d.map(h=>h.sheet?Promise.resolve():new Promise(m=>{h.addEventListener("load",m,{once:!0});h.addEventListener("error",m,{once:!0});setTimeout(m,1500)})));ba(b);O(b);let e=b.querySelector(".page");if(e&&b.defaultView){let h=b.defaultView.getComputedStyle(e),m=Math.round(parseFloat(h.width))||794,l=Math.round(parseFloat(h.height))||
+1123;m>100&&l>100&&(a.style.width=m+"px",a.style.height=l+"px")}let f=performance.now(),g=await M(b);g.ms=Math.round(performance.now()-f);g.measuredInFrame=!0;(g.splits.length||g.merged||g.squeezed||g.tablesFitted)&&da(b)&&(g.applied=!0);r=document;let k=u();k.forEach((h,m)=>{m===k.length-1?(h.style.breakAfter="auto",h.style.pageBreakAfter="auto"):(h.style.removeProperty("break-after"),h.style.removeProperty("page-break-after"))});return g}finally{a.remove(),r=document}}async function P(){var a=document.documentElement;
+try{if(r=document,u().length){await ca();var b=await fa(),c={};for(let e of b.splits)for(let f of e.kind.split("+"))c[f]=(c[f]||0)+1;b.merged&&(c["underflow-merge"]=b.merged);var d={pagesBefore:b.pagesBefore,pagesAfter:b.pagesAfter===void 0?b.pagesBefore:b.pagesAfter,splits:b.splits.length,kinds:c,unsplittable:b.unsplittable,footerScheme:!!b.scheme,footersRewritten:b.footersRewritten,applied:!!b.applied,measuredInFrame:!!b.measuredInFrame,ms:b.ms};window.__bardPagePaginatorReport=d;console.info("[bard-page-paginator]",
+JSON.stringify(d));a.setAttribute("data-bard-pagination-done","1")}else a.setAttribute("data-bard-pagination-done","skipped")}catch(e){console.error("[bard-page-paginator] failed",e),a.setAttribute("data-bard-pagination-done","error")}}if(!window.__bardPagePaginatorStarted){window.__bardPagePaginatorStarted=!0;var r=document,X=/^H[1-6]$/,y="latn arab arabext beng deva fullwide gujr guru khmr knda laoo mlym mymr orya tamldec telu thai tibt hanidec".split(" "),x=new Map;for(let a of y){let b;try{b=
+new Intl.NumberFormat("en-u-nu-"+a,{useGrouping:!1})}catch(c){continue}for(y=0;y<=9;y++){let c=b.format(y);[...c].length!==1||x.has(c)||x.set(c,{nu:a,v:y})}}var S=/^(m{0,3})(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$/i;document.readyState==="complete"?P():window.addEventListener("load",P,{once:!0})}})();
+</script><script data-bard-injected="true">
+(function() {
+  async function fetchFifeImageBlobUsingAlr(urlString) {
+    if (urlString.startsWith('blob:') || urlString.startsWith('data:')) {
+      throw new Error('Input URL is already a blob or data URL.');
+    }
+    var url = new URL(urlString, window.location.href);
+    url.searchParams.set('alr', 'yes');
+    for (var i = 0; i < 5; i++) {
+      var response = await fetch(url.toString(), {credentials: 'include'});
+      if (!response.ok) {
+        throw new Error('Fetch received not OK response: ' + response.status);
+      }
+      var contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.startsWith('text/plain')) {
+        var blob = await response.blob();
+        if (blob.size > 0 && blob.type.startsWith('image/')) {
+          return blob;
+        }
+        throw new Error('Fetched blob is not a valid image.');
+      }
+      url = new URL(await response.text());
+    }
+    throw new Error('Exceeded maximum number of redirects.');
+  }
+
+  async function updateImageSourcesUsingAlr() {
+    var imgs = Array.from(document.querySelectorAll('img'));
+    await Promise.all(imgs.map(async function(img) {
+      if (img.src && img.src.includes('googleusercontent')) {
+        try {
+          var blob = await fetchFifeImageBlobUsingAlr(img.src);
+          img.src = URL.createObjectURL(blob);
+        } catch (e) {}
+      }
+    }));
+
+    var elements = document.querySelectorAll('[style*="googleusercontent"]');
+    var urlRegex = /url\((['"]?)(https?:\/\/.*?googleusercontent.*?)\1\)/;
+    await Promise.all(Array.from(elements).map(async function(el) {
+      var bg = el.style.backgroundImage;
+      var match = bg ? bg.match(urlRegex) : null;
+      if (match && match[2]) {
+        try {
+          var blob = await fetchFifeImageBlobUsingAlr(match[2]);
+          var blobUrl = URL.createObjectURL(blob);
+          el.style.backgroundImage = bg.replace(match[2], blobUrl);
+        } catch (e) {}
+      }
+    }));
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateImageSourcesUsingAlr);
+  } else {
+    updateImageSourcesUsingAlr();
+  }
+})();
+</script></body></html>
